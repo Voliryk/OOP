@@ -1,0 +1,75 @@
+#include <iostream>
+#include <string>
+#include <windows.h>
+class Genre {
+protected:
+    std::string genreName;
+    std::string features;
+public:
+    Genre() { genreName = "—"; features = "—"; }
+    ~Genre() {}
+    void createGenre(std::string name, std::string feat) {
+        genreName = name;
+        features = feat;
+    }
+    void printGenre() {
+        std::cout << "Жанр: " << genreName << " (" << features << ")\n";
+    }
+};
+class Medium {
+protected:
+    std::string mediumType;      // тип носія
+    std::string colorScheme;     // кольорова гама
+    int storageDuration;         // тривалість зберігання, років
+public:
+    Medium() { mediumType = "—"; colorScheme = "—"; storageDuration = 0; }
+    ~Medium() {}
+    void createMedium(std::string type, std::string color, int duration) {
+        mediumType = type;
+        colorScheme = color;
+        storageDuration = duration;
+    }
+    void printMedium() {
+        std::cout << "Носій: " << mediumType << ", гама: " << colorScheme
+                  << ", зберігання: " << storageDuration << " р.\n";
+    }
+};
+class Film : public Genre, public Medium {
+private:
+    std::string title;
+    std::string scriptwriter;
+    std::string director;
+    int duration;
+public:
+    Film() { title = "—"; scriptwriter = "—"; director = "—"; duration = 0; }
+    ~Film() {}
+    void createFilm(std::string t, std::string sw, std::string dir, int dur,
+                    std::string gName, std::string gFeat,
+                    std::string mType, std::string mColor, int mDur) {
+        title = t;
+        scriptwriter = sw;
+        director = dir;
+        duration = dur;
+        createGenre(gName, gFeat);
+        createMedium(mType, mColor, mDur);
+    }
+    void printFilm() {
+        std::cout << "Фільм: \"" << title << "\"\n";
+        std::cout << "Автор сценарію: " << scriptwriter << "\n";
+        std::cout << "Режисер: " << director << "\n";
+        std::cout << "Тривалість: " << duration << " хв\n";
+        printGenre();   // успадковано від Genre
+        printMedium();  // успадковано від Medium
+    }
+};
+int main() {
+    SetConsoleCP(65001);
+    SetConsoleOutputCP(65001);
+    Film film;
+    film.createFilm("Початок", "Крістофер Нолан", "Крістофер Нолан", 148,
+                    "Наукова фантастика", "сни, багаторівнева реальність",
+                    "Blu-ray", "кольоровий", 30);
+    std::cout << "Опис фільму:\n";
+    film.printFilm();
+    return 0;
+}
