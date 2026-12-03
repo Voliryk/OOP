@@ -1,0 +1,77 @@
+#include <iostream>
+#include <string>
+#include <windows.h>
+class Window {
+protected:
+    int x, y;
+    int width, height;
+public:
+    Window(int x_, int y_, int w, int h) {
+        x = x_; y = y_; width = w; height = h;
+        std::cout << "[Конструктор Window]\n";
+    }
+    ~Window() {
+        std::cout << "[Деструктор Window]\n";
+    }
+    void draw() {
+        std::cout << "Вікно (" << x << ", " << y << "), розмір "
+                  << width << "x" << height << "\n";
+    }
+};
+class WindowWithTitle : public Window {
+protected:
+    std::string title;
+public:
+    WindowWithTitle(int x_, int y_, int w, int h, std::string t)
+        : Window(x_, y_, w, h) {
+        title = t;
+        std::cout << "[Конструктор WindowWithTitle]\n";
+    }
+    ~WindowWithTitle() {
+        std::cout << "[Деструктор WindowWithTitle]\n";
+    }
+    void setTitle(std::string t) {
+        title = t;
+    }
+    void draw() {
+        Window::draw();
+        std::cout << "Заголовок: \"" << title << "\"\n";
+    }
+};
+class WindowWithButton : public WindowWithTitle {
+private:
+    std::string buttonLabel;
+    bool closed;
+public:
+    WindowWithButton(int x_, int y_, int w, int h, std::string t, std::string btn)
+        : WindowWithTitle(x_, y_, w, h, t) {
+        buttonLabel = btn;
+        closed = false;
+        std::cout << "[Конструктор WindowWithButton]\n";
+    }
+    ~WindowWithButton() {
+        std::cout << "[Деструктор WindowWithButton]\n";
+    }
+    void draw() {
+        WindowWithTitle::draw();
+        std::cout << "Кнопка: [" << buttonLabel << "]\n";
+    }
+    void pressButton() {
+        std::cout << "Натиснуто кнопку \"" << buttonLabel << "\" — вікно закрито.\n";
+        closed = true;
+    }
+};
+int main() {
+    SetConsoleCP(65001);
+    SetConsoleOutputCP(65001);
+    WindowWithButton win(10, 20, 400, 300, "Головне вікно", "X");
+    std::cout << "\nПоточний стан вікна:\n";
+    win.draw();
+    win.setTitle("Нова назва вікна");
+    std::cout << "\nПісля зміни заголовку:\n";
+    win.draw();
+    std::cout << "\n";
+    win.pressButton();
+    std::cout << "\nВиклик деструкторів при завершенні програми:\n";
+    return 0;
+}
