@@ -1,0 +1,70 @@
+#include <iostream>
+#include <string>
+#include <windows.h>
+class Engine {
+private:
+    double volume;
+    int power;     
+    std::string factoryNum; 
+public:
+    Engine() {
+        volume = 0;
+        power = 0;
+        factoryNum = "—";
+    }
+    Engine(double v, int p, std::string fn) {
+        volume = v;
+        power = p;
+        factoryNum = fn;
+    }
+    ~Engine() {
+    }
+    void setFactoryNum(std::string fn) { factoryNum = fn; }
+    double getVolume() { return volume; }
+    int getPower() { return power; }
+    std::string getFactoryNum() { return factoryNum; }
+    void print() {
+        std::cout << "  Двигун: об'єм " << volume << " л, потужність "
+                  << power << " к.с., заводський № " << factoryNum << "\n";
+    }
+};
+class Car {
+private:
+    std::string regNumber; // номер державної реєстрації
+    std::string make;      // марка
+    std::string color;     // колір
+    Engine engine;         // вкладений об'єкт - двигун
+public:
+    Car(std::string reg, std::string mk, std::string col, Engine e) {
+        regNumber = reg;
+        make = mk;
+        color = col;
+        engine = e;
+    }
+    ~Car() {
+    }
+    void setMake(std::string mk) { make = mk; }
+    void setRegNumber(std::string reg) { regNumber = reg; }
+    void setEngineFactoryNum(std::string fn) { engine.setFactoryNum(fn); }
+    std::string getMake() { return make; }
+    std::string getRegNumber() { return regNumber; }
+    void print() {
+        std::cout << "Автомобіль: " << make << ", колір " << color
+                  << ", номер " << regNumber << "\n";
+        engine.print();
+    }
+};
+int main() {
+    SetConsoleCP(65001);
+    SetConsoleOutputCP(65001);
+    Engine e(1.6, 123, "ENG-45788");
+    Car car("BC1234AB", "Toyota Corolla", "білий", e);
+    std::cout << "Початкові дані:\n";
+    car.print();
+    car.setMake("Toyota Camry");
+    car.setRegNumber("BH7777OP");
+    car.setEngineFactoryNum("ENG-90012");
+    std::cout << "\nПісля зміни марки, номера та заводського номера двигуна:\n";
+    car.print();
+    return 0;
+}
